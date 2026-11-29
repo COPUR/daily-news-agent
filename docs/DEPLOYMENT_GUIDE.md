@@ -37,7 +37,7 @@ From `/path/to/daily-news-agent`:
 
 ```bash
 cp .env.example .env
-npm install
+npm ci
 npm run prisma:generate
 npm run prisma:push
 npm run build
@@ -68,6 +68,8 @@ npm run dev:with-dashboard
 
 - `./data:/app/data`
 - `./.runtime:/app/.runtime`
+
+The default SQLite URL is `file:../data/ev_news_node.db`, which Prisma resolves from `prisma/schema.prisma` into `/app/data/ev_news_node.db` inside the container.
 
 Run:
 
