@@ -6,7 +6,7 @@ Local-first news agent implemented in Node.js.
 - Node.js 20+
 - ExpressJS API microservice
 - Prisma ORM
-- SQLite default DB (`file:./data/ev_news_node.db`)
+- SQLite default DB (`file:../data/ev_news_node.db`, resolved by Prisma into the repository `data/` directory)
 - `node-cron` scheduler
 - Optional LLM providers: OpenAI, Ollama, Hugging Face, xAI (Grok)
 

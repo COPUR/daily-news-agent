@@ -13,7 +13,7 @@ const schema = z.object({
   APP_NAME: z.string().default("Daily News Agent (Node)"),
   APP_HOST: z.string().default("0.0.0.0"),
   APP_PORT: z.coerce.number().default(8000),
-  DATABASE_URL: z.string().default("file:./data/ev_news_node.db"),
+  DATABASE_URL: z.string().default("file:../data/ev_news_node.db"),
   LOG_LEVEL: z.string().default("info"),
 
   USER_AGENT: z.string().default("DailyNewsAgentNode/1.0 (+local-first)"),

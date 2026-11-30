@@ -5,6 +5,7 @@ tasks:
     init: |
       [ -f .env ] || cp .env.example .env
       mkdir -p data .runtime
+      npm run verify:public
       npm ci
       npm run prisma:generate
       npm run prisma:push

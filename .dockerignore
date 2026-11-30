@@ -1,7 +1,16 @@
 node_modules
 dist
+coverage
+.git
+.github
+.DS_Store
 npm-debug.log
+*.log
 .env
+.env.*
+.npm-cache
 .runtime
 data
-coverage
+prisma/data
+tests
+docs

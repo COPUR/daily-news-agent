@@ -2,27 +2,42 @@ FROM node:20-bookworm-slim AS build
 
 WORKDIR /app
 
+RUN apt-get update \
+  && apt-get install -y --no-install-recommends ca-certificates openssl \
+  && rm -rf /var/lib/apt/lists/*
+
 COPY package.json package-lock.json* ./
-RUN npm install --no-audit --no-fund
+RUN npm ci --no-audit --no-fund
 
 COPY prisma ./prisma
 RUN npx prisma generate
 
 COPY tsconfig.json ./
 COPY src ./src
-COPY public ./public
 RUN npm run build
+RUN npm prune --omit=dev --no-audit --no-fund
 
 FROM node:20-bookworm-slim
 
 WORKDIR /app
+ENV NODE_ENV=production
+ENV DATABASE_URL=file:../data/ev_news_node.db
 
-COPY --from=build /app/node_modules ./node_modules
-COPY --from=build /app/dist ./dist
-COPY --from=build /app/prisma ./prisma
-COPY --from=build /app/public ./public
-COPY package.json ./
+RUN apt-get update \
+  && apt-get install -y --no-install-recommends ca-certificates openssl \
+  && rm -rf /var/lib/apt/lists/*
+
+COPY --chown=node:node --from=build /app/node_modules ./node_modules
+COPY --chown=node:node --from=build /app/dist ./dist
+COPY --chown=node:node --from=build /app/prisma ./prisma
+COPY --chown=node:node package.json package-lock.json ./
+
+RUN mkdir -p data .runtime && chown -R node:node /app
+USER node
 
 EXPOSE 8000
 
-CMD ["sh", "-c", "npx prisma db push && node dist/server.js"]
+HEALTHCHECK --interval=30s --timeout=5s --start-period=20s --retries=3 \
+  CMD node -e "fetch('http://127.0.0.1:' + (process.env.APP_PORT || 8000) + '/health').then((r) => { if (!r.ok) process.exit(1); }).catch(() => process.exit(1));"
+
+CMD ["sh", "-c", "mkdir -p data .runtime && RUST_LOG=info npx prisma db push --skip-generate && node dist/server.js"]

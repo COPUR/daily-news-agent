@@ -101,9 +101,12 @@ export async function fetchRss(
         },
       });
       const payload = response.data ?? "";
-      const contentTypeHeader = Array.isArray(response.headers["content-type"])
-        ? response.headers["content-type"][0]
-        : response.headers["content-type"];
+      const rawContentTypeHeader = response.headers["content-type"];
+      const contentTypeHeader = Array.isArray(rawContentTypeHeader)
+        ? rawContentTypeHeader.find((value): value is string => typeof value === "string")
+        : typeof rawContentTypeHeader === "string"
+          ? rawContentTypeHeader
+          : undefined;
 
       // Fallback #1: sanitize potentially broken XML and parse as feed.
       try {

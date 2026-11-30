@@ -28,7 +28,7 @@ Jobs:
 2. `node-docker`
    - builds Docker image from `Dockerfile`
 3. `gitpod-parity`
-   - runs the same bootstrap commands defined for Gitpod to guarantee environment parity.
+   - runs the same bootstrap commands defined for Gitpod in the Gitpod workspace image.
 
 ## 2) CI Sequence Diagram
 
@@ -64,7 +64,7 @@ From `/path/to/daily-news-agent`:
 
 ```bash
 npm run verify:public
-npm install
+npm ci
 npm run prisma:generate
 npm run prisma:push
 npm test
@@ -130,6 +130,7 @@ docker build -t daily-news-agent:ci .
 
 ## 9) Governance Notes
 
-- Keep workflow runtime pinned to Node 20 for compatibility with repo scripts.
+- Keep application runtime pinned to Node 20 for compatibility with repo scripts.
+- Keep first-party GitHub Actions on current major versions so their JavaScript runtime stays supported by GitHub-hosted runners.
 - Keep Prisma schema and tests version-controlled with code changes.
 - Update CI when new runtime-critical endpoints or environment dependencies are introduced.
