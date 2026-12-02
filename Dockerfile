@@ -1,4 +1,4 @@
-FROM node:20-bookworm-slim AS build
+FROM node:24.22.1-bookworm-slim AS build
 
 WORKDIR /app
 
@@ -17,7 +17,7 @@ COPY src ./src
 RUN npm run build
 RUN npm prune --omit=dev --no-audit --no-fund
 
-FROM node:20-bookworm-slim
+FROM node:24.22.1-bookworm-slim
 
 WORKDIR /app
 ENV NODE_ENV=production
