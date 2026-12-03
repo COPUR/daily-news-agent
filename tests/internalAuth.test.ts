@@ -18,7 +18,7 @@ function encodeSegment(value: unknown) {
 
 function signToken(
   payload: Record<string, unknown>,
-  secret = "0123456789abcdef0123456789abcdef",
+  secret = "0123456789abcdef0123456789abcdef", // gitleaks:allow
   header: Record<string, unknown> = { alg: "HS256", typ: "JWT" },
 ) {
   const headerSegment = encodeSegment(header);
@@ -51,7 +51,7 @@ async function loadInternalAuth(overrides: EnvOverrides = {}) {
     INTERNAL_AUTH_USERNAME: "svc-user",
     INTERNAL_AUTH_PASSWORD: "StrongPass!1",
     INTERNAL_AUTH_PASSWORD_HASH: "",
-    INTERNAL_AUTH_JWT_SECRET: "0123456789abcdef0123456789abcdef",
+    INTERNAL_AUTH_JWT_SECRET: "0123456789abcdef0123456789abcdef", // gitleaks:allow
     INTERNAL_AUTH_ISSUER: "daily-news-agent.internal",
     INTERNAL_AUTH_AUDIENCE: "daily-news-agent.business",
     INTERNAL_AUTH_TOKEN_TTL_SECONDS: "900",
