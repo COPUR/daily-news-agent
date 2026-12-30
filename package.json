@@ -35,7 +35,7 @@
     "node-cron": "^4.2.1",
     "openai": "^5.12.0",
     "pino": "^9.9.0",
-    "prisma": "^6.19.3",
+    "prisma": "^8.0.1",
     "playwright": "^1.55.0",
     "rss-parser": "^3.13.0",
     "zod": "^3.25.76"
